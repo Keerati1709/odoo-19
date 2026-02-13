@@ -1,0 +1,25 @@
+services:
+  web:
+    container_name: kkcc-odoo-19  # กำหนดชื่อ container โดยตรง
+    build: .
+    depends_on:
+      - mydb
+    ports:
+      - "8071:8069"       # ใช้ 8075 ตามที่คุณตั้งไว้ล่าสุดเพื่อเลี่ยงพอร์ตชน
+    environment:
+      - HOST=mydb
+      - USER=odoo
+      - PASSWORD=myodoo
+    volumes:
+      - ./odoo-web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+      - ./odoo-con:/etc/odoo
+  mydb:
+    container_name: kkcc-db-19    # กำหนดชื่อ container โดยตรง
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=myodoo
+      - POSTGRES_USER=odoo
+    volumes:
+      - ./postgresql:/var/lib/postgresql/data
